@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "393224b2bdb30ba988d22c9763ce06a6",
+    "content-hash": "dcd093023899d2c90c9fe4c6f622040f",
     "packages": [],
     "packages-dev": [
         {
@@ -120,7 +120,8 @@
                 "issues": "https://github.com/bnf/phpstan-psr-container/issues",
                 "source": "https://github.com/bnf/phpstan-psr-container/tree/1.1.0"
             },
-            "time": "2024-11-19T16:16:59+00:00"
+            "time": "2024-11-19T16:16:59+00:00",
+            "published-time": "2024-11-19T16:19:17+00:00"
         },
         {
             "name": "clue/ndjson-react",
@@ -337,7 +338,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00"
+            "time": "2026-10-29T09:13:34+00:00",
+            "published-time": "2026-10-29T09:14:11+00:00"
         },
         {
             "name": "composer/xdebug-handler",
@@ -450,7 +452,8 @@
                 "issues": "https://github.com/TomasVotruba/entropy/issues",
                 "source": "https://github.com/TomasVotruba/entropy/tree/0.4.37"
             },
-            "time": "2026-11-14T16:57:42+00:00"
+            "time": "2026-11-14T16:57:42+00:00",
+            "published-time": "2026-11-14T16:57:58+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
@@ -1141,7 +1144,8 @@
                 "security": "https://github.com/ergebnis/phpstan-rules/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/phpstan-rules"
             },
-            "time": "2026-11-24T15:49:29+00:00"
+            "time": "2026-11-24T15:49:29+00:00",
+            "published-time": "2026-11-24T15:49:35+00:00"
         },
         {
             "name": "ergebnis/version",
@@ -1218,7 +1222,8 @@
                 "security": "https://github.com/ergebnis/version/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/version"
             },
-            "time": "2026-11-25T08:56:23+00:00"
+            "time": "2026-11-25T08:56:23+00:00",
+            "published-time": "2026-11-25T08:56:30+00:00"
         },
         {
             "name": "evenement/evenement",
@@ -1864,7 +1869,8 @@
                 "issues": "https://github.com/konradmichalik/phpstan-exception-codes/issues",
                 "source": "https://github.com/konradmichalik/phpstan-exception-codes/tree/0.1.0"
             },
-            "time": "2026-11-24T19:56:09+00:00"
+            "time": "2026-11-24T19:56:09+00:00",
+            "published-time": "2026-11-24T19:59:10+00:00"
         },
         {
             "name": "konradmichalik/phpstan-typo3-dead-code",
@@ -1938,16 +1944,16 @@
         },
         {
             "name": "konradmichalik/phpstan-typo3-preset",
-            "version": "0.7.0",
+            "version": "0.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/phpstan-typo3-preset.git",
-                "reference": "3221ad78f0df9c38f0589024c8e4e41069628c8a"
+                "reference": "f9862243179339ebba6eea093e4ee690a12aa9e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-preset/zipball/3221ad78f0df9c38f0589024c8e4e41069628c8a",
-                "reference": "3221ad78f0df9c38f0589024c8e4e41069628c8a",
+                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-preset/zipball/f9862243179339ebba6eea093e4ee690a12aa9e1",
+                "reference": "f9862243179339ebba6eea093e4ee690a12aa9e1",
                 "shasum": ""
             },
             "require": {
@@ -1988,9 +1994,10 @@
             "description": "TYPO3 preset configuration for PHPStan",
             "support": {
                 "issues": "https://github.com/konradmichalik/phpstan-typo3-preset/issues",
-                "source": "https://github.com/konradmichalik/phpstan-typo3-preset/tree/0.7.0"
+                "source": "https://github.com/konradmichalik/phpstan-typo3-preset/tree/0.7.1"
             },
-            "time": "2026-11-24T20:06:10+00:00"
+            "time": "2026-11-30T08:20:10+00:00",
+            "published-time": "2026-11-30T08:20:16+00:00"
         },
         {
             "name": "league/flysystem",
@@ -2447,7 +2454,8 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
             },
-            "time": "2026-09-13T18:51:52+00:00"
+            "time": "2026-09-13T18:51:52+00:00",
+            "published-time": "2026-09-13T18:53:16+00:00"
         },
         {
             "name": "phar-io/version",
@@ -2562,7 +2570,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T21:09:11+00:00"
+            "time": "2026-10-08T21:09:11+00:00",
+            "published-time": "2026-10-08T21:09:23+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
@@ -2613,7 +2622,8 @@
                 "issues": "https://github.com/phpstan/phpstan-deprecation-rules/issues",
                 "source": "https://github.com/phpstan/phpstan-deprecation-rules/tree/2.0.5"
             },
-            "time": "2026-07-22T06:50:43+00:00"
+            "time": "2026-07-22T06:50:43+00:00",
+            "published-time": "2026-07-27T15:18:00+00:00"
         },
         {
             "name": "phpstan/phpstan-phpunit",
@@ -2723,7 +2733,8 @@
                 "issues": "https://github.com/phpstan/phpstan-strict-rules/issues",
                 "source": "https://github.com/phpstan/phpstan-strict-rules/tree/2.1.2"
             },
-            "time": "2026-11-23T09:01:11+00:00"
+            "time": "2026-11-23T09:01:11+00:00",
+            "published-time": "2026-11-23T09:02:01+00:00"
         },
         {
             "name": "psr/container",
@@ -2776,7 +2787,8 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
-            "time": "2021-11-05T16:47:00+00:00"
+            "time": "2021-11-05T16:47:00+00:00",
+            "published-time": "2021-11-05T16:53:27+00:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -3582,7 +3594,8 @@
                     "type": "liberapay"
                 }
             ],
-            "time": "2026-07-30T21:38:28+00:00"
+            "time": "2026-07-30T21:38:28+00:00",
+            "published-time": "2026-07-30T21:48:44+00:00"
         },
         {
             "name": "sebastian/diff",
@@ -3871,7 +3884,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-12T11:38:35+00:00"
+            "time": "2026-11-12T11:38:35+00:00",
+            "published-time": "2026-11-12T11:41:52+00:00"
         },
         {
             "name": "ssch/typo3-debug-dump-pass",
@@ -3929,7 +3943,8 @@
                 "issues": "https://github.com/sabbelasichon/typo3-debug-dump-pass/issues",
                 "source": "https://github.com/sabbelasichon/typo3-debug-dump-pass/tree/v0.0.3"
             },
-            "time": "2026-02-04T08:23:17+00:00"
+            "time": "2026-02-04T08:23:17+00:00",
+            "published-time": "2026-02-04T08:31:52+00:00"
         },
         {
             "name": "ssch/typo3-rector",
@@ -4124,7 +4139,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-09T20:02:17+00:00"
+            "time": "2026-11-09T20:02:17+00:00",
+            "published-time": "2026-11-25T09:23:43+00:00"
         },
         {
             "name": "symfony/console",
@@ -4306,7 +4322,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:56:46+00:00"
+            "time": "2026-11-24T15:56:46+00:00",
+            "published-time": "2026-11-25T09:25:02+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -4377,7 +4394,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -4612,7 +4630,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:20:15+00:00"
+            "time": "2026-11-24T15:20:15+00:00",
+            "published-time": "2026-11-25T09:23:31+00:00"
         },
         {
             "name": "symfony/finder",
@@ -4923,7 +4942,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00"
+            "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:50+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -5262,7 +5282,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T09:35:49+00:00"
+            "time": "2026-10-28T09:35:49+00:00",
+            "published-time": "2026-10-28T10:07:45+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -5346,7 +5367,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00"
+            "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:35+00:00"
         },
         {
             "name": "symfony/polyfill-php81",
@@ -5426,7 +5448,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-26T12:45:58+00:00"
+            "time": "2026-05-26T12:45:58+00:00",
+            "published-time": "2026-05-26T13:40:34+00:00"
         },
         {
             "name": "symfony/polyfill-php84",
@@ -5571,7 +5594,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T08:23:51+00:00"
+            "time": "2026-11-23T08:23:51+00:00",
+            "published-time": "2026-11-25T09:25:48+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -5658,7 +5682,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00"
+            "time": "2026-10-20T17:38:25+00:00",
+            "published-time": "2026-11-04T11:25:33+00:00"
         },
         {
             "name": "symfony/stopwatch",
@@ -5896,7 +5921,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-22T14:50:44+00:00"
+            "time": "2026-10-22T14:50:44+00:00",
+            "published-time": "2026-10-28T18:20:27+00:00"
         },
         {
             "name": "symfony/yaml",
@@ -6038,7 +6064,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-29T20:40:25+00:00"
+            "time": "2026-09-29T20:40:25+00:00",
+            "published-time": "2026-10-05T12:02:49+00:00"
         },
         {
             "name": "tomasvotruba/type-coverage",
@@ -6109,7 +6136,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-09T19:09:05+00:00"
+            "time": "2026-10-09T19:09:05+00:00",
+            "published-time": "2026-10-09T19:09:39+00:00"
         },
         {
             "name": "typo3/coding-standards",
@@ -6272,5 +6300,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
