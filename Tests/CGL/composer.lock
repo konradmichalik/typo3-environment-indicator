@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcd093023899d2c90c9fe4c6f622040f",
+    "content-hash": "72b6f95168661cac8c99fd4c34e73ca4",
     "packages": [],
     "packages-dev": [
         {
@@ -1874,16 +1874,16 @@
         },
         {
             "name": "konradmichalik/phpstan-typo3-dead-code",
-            "version": "0.3.1",
+            "version": "0.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/phpstan-typo3-dead-code.git",
-                "reference": "98e1952a212aed90f18fe722bc5d4759236146d0"
+                "reference": "34f77fc943df826e1ca3557e314b6679cc406fb3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-dead-code/zipball/98e1952a212aed90f18fe722bc5d4759236146d0",
-                "reference": "98e1952a212aed90f18fe722bc5d4759236146d0",
+                "url": "https://api.github.com/repos/konradmichalik/phpstan-typo3-dead-code/zipball/34f77fc943df826e1ca3557e314b6679cc406fb3",
+                "reference": "34f77fc943df826e1ca3557e314b6679cc406fb3",
                 "shasum": ""
             },
             "require": {
@@ -1938,9 +1938,10 @@
             ],
             "support": {
                 "issues": "https://github.com/konradmichalik/phpstan-typo3-dead-code/issues",
-                "source": "https://github.com/konradmichalik/phpstan-typo3-dead-code/tree/0.3.1"
+                "source": "https://github.com/konradmichalik/phpstan-typo3-dead-code/tree/0.3.2"
             },
-            "time": "2026-11-30T10:04:45+00:00"
+            "time": "2026-12-07T08:23:42+00:00",
+            "published-time": "2026-12-07T08:24:15+00:00"
         },
         {
             "name": "konradmichalik/phpstan-typo3-preset",
@@ -3817,7 +3818,8 @@
                 "issues": "https://github.com/shipmonk-rnd/dead-code-detector/issues",
                 "source": "https://github.com/shipmonk-rnd/dead-code-detector/tree/1.4.2"
             },
-            "time": "2026-09-18T07:50:08+00:00"
+            "time": "2026-09-18T07:50:08+00:00",
+            "published-time": "2026-09-21T13:58:14+00:00"
         },
         {
             "name": "spaze/phpstan-disallowed-calls",
@@ -5998,7 +6000,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T12:32:16+00:00"
+            "time": "2026-11-16T12:32:16+00:00",
+            "published-time": "2026-11-25T09:24:23+00:00"
         },
         {
             "name": "tomasvotruba/cognitive-complexity",
