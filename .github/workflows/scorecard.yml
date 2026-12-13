@@ -9,7 +9,7 @@ on:
 
 jobs:
   scorecard:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/scorecard.yml@4fc276155ef99a45885311ff9fb0971cf3ae72ab # 1.1.1
+    uses: konradmichalik/reusable-github-actions/.github/workflows/scorecard.yml@edcd4869a1e0a6656f491eb322f36a6fddddb61a # 1.2.0
     permissions:
       contents: read
       security-events: write
