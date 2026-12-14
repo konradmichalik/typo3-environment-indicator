@@ -8,7 +8,7 @@ on:
 
 jobs:
   tests:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/tests-typo3.yml@edcd4869a1e0a6656f491eb322f36a6fddddb61a # 1.2.0
+    uses: konradmichalik/reusable-github-actions/.github/workflows/tests-typo3.yml@7989df4c8e982fb563ec892d033826be58bd3d46 # 1.2.1
     with:
       typo3-versions: '["13.4", "14.3"]'
       php-versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
