@@ -117,6 +117,12 @@
 		"docs:build": "docker compose run --rm docs",
 		"docs:cleanup": "rm -rf .Build/docs",
 		"docs:open": "open .Build/docs/Index.html",
+		"lint:translations": [
+			"@lint:translations:validate",
+			"@lint:translations:orphans"
+		],
+		"lint:translations:orphans": "typo3 translations:orphans typo3_environment_indicator --include-missing --fail-on=any",
+		"lint:translations:validate": "typo3 translations:validate typo3_environment_indicator --fail-on=error",
 		"test": [
 			"@test:unit",
 			"@test:functional"

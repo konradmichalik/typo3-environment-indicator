@@ -1,0 +1,42 @@
+name: Translations
+on:
+  push:
+    branches: [main, 'renovate/**']
+  pull_request: ~
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+
+      # Kept out of composer.json so it does not constrain the test matrix.
+      - name: Install translation validator
+        run: |
+          composer config allow-plugins.move-elevator/composer-translation-validator true
+          composer require --dev move-elevator/typo3-translation-validator:^0.1 -W --no-interaction
+
+      - name: Validate translations
+        run: composer lint:translations

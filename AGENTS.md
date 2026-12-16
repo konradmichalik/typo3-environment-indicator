@@ -61,6 +61,8 @@ ddev cgl migration  # Rector
 
 Single linters: `ddev cgl lint:composer`, `lint:editorconfig`, `lint:php`, `lint:typoscript`. Matching fixers: `fix:composer`, `fix:editorconfig`, `fix:php`.
 
+Translation files and keys are checked by `ddev composer lint:translations` (`move-elevator/typo3-translation-validator`, validation errors, orphans and missing references fail the run). The validator is not in `composer.json`: CI installs it in `.github/workflows/translations.yml`, locally add it first with `ddev composer config allow-plugins.move-elevator/composer-translation-validator true` and `ddev composer require --dev move-elevator/typo3-translation-validator`, and do not commit that change.
+
 ## Testing
 
 PHPUnit with unit tests (`phpunit.xml`) and functional tests (`phpunit.functional.xml`, TYPO3 testing framework).
