@@ -12,6 +12,6 @@ permissions:
 
 jobs:
   mutation:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/mutation-php.yml@7989df4c8e982fb563ec892d033826be58bd3d46 # 1.2.1
+    uses: konradmichalik/reusable-github-actions/.github/workflows/mutation-php.yml@1ce0ff7e51a7af0c5f48741474d1c64eb5ebd2e4 # 1.3.0
     with:
       min-covered-msi: '65'
