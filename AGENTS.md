@@ -5,7 +5,7 @@
 TYPO3 extension (`typo3_environment_indicator`) that shows visual environment indicators in the TYPO3 frontend and backend: favicon modifications, toolbar items, hints, logos and widgets that tell development, testing, staging and production apart.
 
 - Package: `konradmichalik/typo3-environment-indicator`, namespace `KonradMichalik\Typo3EnvironmentIndicator` (PSR-4, `Classes/`)
-- 3.x: PHP 8.2 to 8.6, TYPO3 13.4 and 14.3. 2.x supports TYPO3 11.5 to 13.4 and PHP 8.1 to 8.4
+- 4.x: PHP 8.2 to 8.6, TYPO3 13.4 and 14.3. 3.x supports TYPO3 13.4 and 14 with PHP 8.2 to 8.5. 2.x supports TYPO3 11.5 to 13.4 and PHP 8.1 to 8.4
 
 ## Structure
 
