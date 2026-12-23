@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5042c22348884e927d8009e384560bca",
+    "content-hash": "e430ffb93b23b724b945618c19fa03d4",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1318,29 +1318,29 @@
         },
         {
             "name": "konradmichalik/php-color",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/konradmichalik/php-color.git",
-                "reference": "ce53155e764e7c7e82cf79da8d685f56f3553139"
+                "reference": "f92e9abaff73a4f336fbf79b25690ad21820e41e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/konradmichalik/php-color/zipball/ce53155e764e7c7e82cf79da8d685f56f3553139",
-                "reference": "ce53155e764e7c7e82cf79da8d685f56f3553139",
+                "url": "https://api.github.com/repos/konradmichalik/php-color/zipball/f92e9abaff73a4f336fbf79b25690ad21820e41e",
+                "reference": "f92e9abaff73a4f336fbf79b25690ad21820e41e",
                 "shasum": ""
             },
             "require": {
-                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
             },
             "require-dev": {
-                "armin/editorconfig-cli": "^2.0",
-                "ergebnis/composer-normalize": "^2.42",
-                "konradmichalik/php-cs-fixer-preset": "^0.2.0",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^11.0 || ^12.0",
-                "rector/rector": "^2.0"
+                "armin/editorconfig-cli": "^2.2.1",
+                "ergebnis/composer-normalize": "^2.59.0",
+                "konradmichalik/php-cs-fixer-preset": "^0.4.0",
+                "phpstan/phpstan": "^2.4.0",
+                "phpstan/phpstan-phpunit": "^1.0 || ^2.0",
+                "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
+                "rector/rector": "^2.9.3"
             },
             "type": "library",
             "autoload": {
@@ -1372,10 +1372,10 @@
             ],
             "support": {
                 "issues": "https://github.com/konradmichalik/php-color/issues",
-                "source": "https://github.com/konradmichalik/php-color/tree/0.2.0"
+                "source": "https://github.com/konradmichalik/php-color/tree/0.3.0"
             },
-            "time": "2026-06-19T11:30:22+00:00",
-            "published-time": "2026-06-19T11:31:14+00:00"
+            "time": "2026-12-22T12:13:52+00:00",
+            "published-time": "2026-12-22T12:18:26+00:00"
         },
         {
             "name": "konradmichalik/php-ico-file-loader",

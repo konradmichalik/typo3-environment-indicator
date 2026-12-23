@@ -18,7 +18,7 @@
 		"ext-libxml": "*",
 		"ext-mbstring": "*",
 		"intervention/image": "^3.11.7 || ^4.0",
-		"konradmichalik/php-color": "^0.2",
+		"konradmichalik/php-color": "^0.3",
 		"konradmichalik/php-ico-file-loader": "^0.4",
 		"meyfa/php-svg": "^0.16",
 		"psr/http-factory": "^1.1.0",
