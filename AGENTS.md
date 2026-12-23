@@ -82,6 +82,7 @@ CI runs the shared `tests-typo3` workflow on TYPO3 13.4 and 14.3 with PHP 8.2 to
 - `declare(strict_types=1);` in every PHP file
 - PHPStan level 8 with the TYPO3 preset, config and baseline in `Tests/CGL/`
 - Dead code detection through `shipmonk/dead-code-detector` and `konradmichalik/phpstan-typo3-dead-code`, part of `ddev cgl sca`. Mark public API with `@api` in the PHPDoc, the detector honours it
+- PHPStan analyses `Tests/Unit` and `Tests/Functional` too. The ttt rule flags `$GLOBALS` assignments, `putenv()` and `GeneralUtility` instance registration in unit tests, use the ttt attributes in new tests
 - Rector config in `Tests/CGL/rector.php`
 - EditorConfig is enforced via `.editorconfig`
 - `Tests/CGL/composer-dependency-analyser.php` configures the dependency check, run it with `ddev cgl analyze`

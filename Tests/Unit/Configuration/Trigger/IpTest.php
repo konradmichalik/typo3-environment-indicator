@@ -34,9 +34,9 @@ class IpTest extends TestCase
     protected function setUp(): void
     {
         // Store original value and set test value
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $this->originalRemoteAddr = $_SERVER['REMOTE_ADDR'] ?? '';
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '192.168.1.1';
         $GLOBALS['TYPO3_CONF_VARS']['SYS'] = [];
         Environment::initialize(new ApplicationContext('Testing'), true, true, '/tmp', '/tmp', '/tmp', '/tmp', '/tmp/index.php', 'UNIX');
@@ -44,13 +44,14 @@ class IpTest extends TestCase
 
     protected function tearDown(): void
     {
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         unset($GLOBALS['TYPO3_CONF_VARS']['SYS'], $_SERVER['HTTP_X_FORWARDED_FOR']);
         // Restore original value
         if ('' !== $this->originalRemoteAddr) {
-            // @phpstan-ignore-next-line disallowed.variable
+            // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
             $_SERVER['REMOTE_ADDR'] = $this->originalRemoteAddr;
         } else {
-            // @phpstan-ignore-next-line disallowed.variable
+            // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
             unset($_SERVER['REMOTE_ADDR']);
         }
     }
@@ -128,9 +129,9 @@ class IpTest extends TestCase
     public function testCheckWithIPv6Address(): void
     {
         // Temporarily set IPv6 address for testing
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $originalAddr = $_SERVER['REMOTE_ADDR'];
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '2001:db8::1';
 
         $trigger = new Ip('2001:db8::1');
@@ -138,16 +139,16 @@ class IpTest extends TestCase
         self::assertTrue($result);
 
         // Restore original address
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = $originalAddr;
     }
 
     public function testCheckWithIPv6CidrRange(): void
     {
         // Temporarily set IPv6 address for testing
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $originalAddr = $_SERVER['REMOTE_ADDR'];
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '2001:db8::1';
 
         $trigger = new Ip('2001:db8::/32');
@@ -155,21 +156,21 @@ class IpTest extends TestCase
         self::assertTrue($result);
 
         // Restore original address
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = $originalAddr;
     }
 
     public function testCheckWithIPv6CidrRangeAndNonByteAlignedMask(): void
     {
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $originalAddr = $_SERVER['REMOTE_ADDR'];
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '2001:db8::1';
 
         $trigger = new Ip('2001:db8::/36');
         self::assertTrue($trigger->check());
 
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = $originalAddr;
     }
 
@@ -197,7 +198,7 @@ class IpTest extends TestCase
 
     public function testCheckReturnsFalseWhenRemoteAddrIsInvalid(): void
     {
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = 'invalid';
 
         $trigger = new Ip('192.168.1.1');
@@ -233,7 +234,7 @@ class IpTest extends TestCase
 
     public function testCheckUsesRemoteAddressOfNormalizedParams(): void
     {
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
         $normalizedParams = self::createStub(NormalizedParams::class);
         $normalizedParams->method('getRemoteAddress')->willReturn('203.0.113.7');
@@ -245,7 +246,7 @@ class IpTest extends TestCase
                 parent::__construct($ip);
             }
 
-            protected function getRequest(): ?ServerRequestInterface
+            protected function getRequest(): ServerRequestInterface
             {
                 return $this->request;
             }
@@ -257,9 +258,9 @@ class IpTest extends TestCase
     public function testCheckResolvesForwardedAddressWithoutGlobalRequest(): void
     {
         $GLOBALS['TYPO3_CONF_VARS']['SYS'] = ['reverseProxyIP' => '10.0.0.1', 'reverseProxyHeaderMultiValue' => 'first'];
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
-        // @phpstan-ignore-next-line disallowed.variable
+        // @phpstan-ignore disallowed.variable (the test controls $_SERVER itself)
         $_SERVER['HTTP_X_FORWARDED_FOR'] = '203.0.113.7';
 
         self::assertTrue((new Ip('203.0.113.7'))->check());
@@ -269,7 +270,7 @@ class IpTest extends TestCase
     public function testCheckFallsBackToRemoteAddrWithoutNormalizedParams(): void
     {
         $trigger = new class('192.168.1.1') extends Ip {
-            protected function getRequest(): ?ServerRequestInterface
+            protected function getRequest(): ServerRequestInterface
             {
                 return new ServerRequest();
             }
