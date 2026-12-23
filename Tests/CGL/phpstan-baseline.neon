@@ -131,3 +131,180 @@ parameters:
 			identifier: identical.alwaysFalse
 			count: 1
 			path: ../../Classes/ViewHelpers/FaviconViewHelper.php
+
+		-
+			message: '#^Parameter \#2 \$color of function imagecolorsforindex expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../Functional/Image/AbstractImageHandlerTest.php
+
+		-
+			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertIsString\(\) with string will always evaluate to true\.$#'
+			identifier: staticMethod.alreadyNarrowedType
+			count: 1
+			path: ../Functional/Utility/ContextUtilityTest.php
+
+		-
+			message: '#^Error suppression via "@" should not be used\.$#'
+			identifier: ergebnis.noErrorSuppression
+			count: 1
+			path: ../Functional/Utility/ContextUtilityTest.php
+
+		-
+			message: '#^Calling uniqid\(\) is forbidden, it is not a cryptographically secure generator, use random_bytes\(\) instead\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: ../Functional/Utility/GeneralHelperTest.php
+
+		-
+			message: '#^Parameter \#1 \$prefix of static method PHPUnit\\Framework\\Assert\:\:assertStringStartsWith\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../Functional/Utility/GeneralHelperTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''LANG''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/Backend/Form/Element/ThemeInfoElementTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/Backend/Form/Element/ThemeInfoElementTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/Backend/ToolbarItems/ThemeItemTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_CONF_VARS''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 10
+			path: ../Unit/Configuration/HandlerTest.php
+
+		-
+			message: '#^Call to an undefined method PHPUnit\\Framework\\MockObject\\Builder\\InvocationStubber\:\:with\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: ../Unit/Configuration/Indicator/FaviconTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_REQUEST''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Configuration/Indicator/FaviconTest.php
+
+		-
+			message: '#^Mixed property fetch in a "\$GLOBALS\[''BE_USER''\]\-\>\.\.\." can skip important errors\. Make sure the type is known$#'
+			identifier: typePerfect.noMixedPropertyFetcher
+			count: 5
+			path: ../Unit/Configuration/Trigger/ColorSchemeTest.php
+
+		-
+			message: '#^Exception code 1372101584 is thrown in more than one place\.$#'
+			identifier: exceptionCode.duplicate
+			count: 2
+			path: ../Unit/Configuration/Trigger/CustomTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_REQUEST''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Configuration/Trigger/FrontendUserGroupTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_CONF_VARS''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Configuration/Trigger/IpTest.php
+
+		-
+			message: '#^Mixed property fetch in a "\$GLOBALS\[''BE_USER''\]\-\>\.\.\." can skip important errors\. Make sure the type is known$#'
+			identifier: typePerfect.noMixedPropertyFetcher
+			count: 3
+			path: ../Unit/Configuration/Trigger/ThemeTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/EventListener/Backend/LoginBadgeListenerTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/EventListener/Cli/BannerListenerTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/EventListener/Mail/SubjectPrefixListenerTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Image/Modifier/ColorizeModifierTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Middleware/BackendFaviconMiddlewareTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Middleware/BackendLogoMiddlewareTest.php
+
+		-
+			message: '#^Test changes global state directly\: GeneralUtility\:\:addInstance\(\)\.$#'
+			identifier: ttt.directGlobalState
+			count: 1
+			path: ../Unit/Middleware/FrontendFaviconMiddlewareTest.php
+
+		-
+			message: '''
+				#^Call to deprecated method configByContext\(\) of class KonradMichalik\\Typo3EnvironmentIndicator\\Utility\\ConfigurationUtility\:
+				Use \{@see Configuration\\Handler\:\:addIndicator\(\)\} instead$#
+			'''
+			identifier: staticMethod.deprecated
+			count: 2
+			path: ../Unit/Utility/ConfigurationUtilityTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_CONF_VARS''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Utility/ContextUtilityTest.php
+
+		-
+			message: '#^Test changes global state directly\: \$GLOBALS\[''TYPO3_REQUEST''\] assignment\.$#'
+			identifier: ttt.directGlobalState
+			count: 2
+			path: ../Unit/Utility/ContextUtilityTest.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''Intervention\\\\Image\\\\Interfaces\\\\ImageManagerInterface'' and ''driver'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: ../Unit/Utility/GeneralHelperTest.php
+
+		-
+			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertIsBool\(\) with bool will always evaluate to true\.$#'
+			identifier: staticMethod.alreadyNarrowedType
+			count: 1
+			path: ../Unit/Utility/ImageManagerHelperTest.php
+
+		-
+			message: '#^Method Intervention\\Image\\ImageManager\:\:create\(\) invoked with 3 parameters, 2 required\.$#'
+			identifier: arguments.count
+			count: 6
+			path: ../Unit/Utility/ImageManagerHelperTest.php

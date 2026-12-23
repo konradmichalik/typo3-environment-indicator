@@ -2,6 +2,8 @@ includes:
 	- %rootDir%/../../konradmichalik/phpstan-typo3-preset/phpstan.neon.dist
 	- %rootDir%/../../shipmonk/dead-code-detector/rules.neon
 	- %rootDir%/../../konradmichalik/phpstan-typo3-dead-code/rules.neon
+	# ttt comes from the root project, its rule flags direct changes of global state in tests
+	- ../../vendor/konradmichalik/ttt/extension.neon
 	- phpstan-baseline.neon
 
 parameters:
@@ -15,9 +17,19 @@ parameters:
 		- ../../Configuration
 		- ../../Resources
 		- ../../ext_localconf.php
+		- ../../Tests/Unit
+		- ../../Tests/Functional
 
 	excludePaths:
 		- ../../.Build (?)
+
+	# Members used only by tests count as dead code.
+	shipmonkDeadCode:
+		usageExcluders:
+			tests:
+				enabled: true
+				devPaths:
+					- %currentWorkingDirectory%/../../Tests
 
 	ignoreErrors:
 		# AbstractIndicator::getConfiguration() has a genuine subclass override

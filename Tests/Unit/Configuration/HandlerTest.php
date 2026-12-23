@@ -124,7 +124,7 @@ class HandlerTest extends TestCase
         $invalidTrigger = new stdClass();
         $indicator = self::createStub(IndicatorInterface::class);
 
-        /* @phpstan-ignore argument.type */
+        /* @phpstan-ignore argument.type (invalid input is what the test passes on purpose) */
         Handler::addIndicator([$invalidTrigger], [$indicator]);
 
         self::assertSame([], $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']);
@@ -137,7 +137,7 @@ class HandlerTest extends TestCase
         $trigger = self::createStub(TriggerInterface::class);
         $invalidIndicator = new stdClass();
 
-        /* @phpstan-ignore argument.type */
+        /* @phpstan-ignore argument.type (invalid input is what the test passes on purpose) */
         Handler::addIndicator([$trigger], [$invalidIndicator]);
 
         self::assertSame([], $GLOBALS['TYPO3_CONF_VARS']['EXTCONF'][Configuration::EXT_KEY]['configuration']);
