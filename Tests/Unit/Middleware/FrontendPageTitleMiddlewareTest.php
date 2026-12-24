@@ -73,6 +73,26 @@ final class FrontendPageTitleMiddlewareTest extends TestCase
     }
 
     #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
+        PageTitle::class => ['prefix' => '</title><b>&</b> '],
+    ]]]])]
+    public function testPrefixIsHtmlEncoded(): void
+    {
+        $response = $this->process(new HtmlResponse('<html><head><title>Home</title></head></html>'));
+
+        self::assertStringContainsString('<title>&lt;/title&gt;&lt;b&gt;&amp;&lt;/b&gt; Home</title>', (string) $response->getBody());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
+        PageTitle::class => ['prefix' => 'Dev & Test: '],
+    ]]]])]
+    public function testPrefixWithSpecialCharactersIsNotAppliedTwice(): void
+    {
+        $response = $this->process(new HtmlResponse('<html><head><title>Dev &amp; Test: Home</title></head></html>'));
+
+        self::assertStringContainsString('<title>Dev &amp; Test: Home</title>', (string) $response->getBody());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
         PageTitle::class => ['prefix' => '[STG] '],
     ]]]])]
     public function testTitleLikeTextInsideInlineScriptIsIgnored(): void

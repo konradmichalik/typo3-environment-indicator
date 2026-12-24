@@ -93,6 +93,31 @@ final class LoginBadgeListenerTest extends TestCase
     }
 
     #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => [
+        'current' => [Login::class => ['text' => 'T<>&\'"', 'description' => 'D<>&\'"']],
+        'resolved' => true,
+    ]]])]
+    public function testBadgeTextAndDescriptionAreHexEncoded(): void
+    {
+        $this->mockExtensionConfiguration(true);
+
+        $pageRenderer = $this->createMock(PageRenderer::class);
+        $pageRenderer->expects(self::once())
+            ->method('addJsFooterInlineCode')
+            ->with(
+                Configuration::EXT_KEY.'_login',
+                self::logicalAnd(
+                    self::stringContains('b.textContent="T\u003C\u003E\u0026\u0027\u0022"'),
+                    self::stringContains('s.textContent="D\u003C\u003E\u0026\u0027\u0022"'),
+                ),
+                true,
+                false,
+                true,
+            );
+
+        (new LoginBadgeListener($pageRenderer))($this->buildEvent());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => [
         'current' => [Login::class => ['text' => 'STAGING', 'color' => '#00ACC1', 'position' => 'bottom']],
         'resolved' => true,
     ]]])]

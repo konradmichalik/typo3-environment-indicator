@@ -22,6 +22,7 @@ use Psr\Http\Server\{MiddlewareInterface, RequestHandlerInterface};
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 
 use function html_entity_decode;
+use function htmlspecialchars;
 use function libxml_clear_errors;
 use function libxml_use_internal_errors;
 use function preg_match_all;
@@ -65,8 +66,8 @@ class FrontendPageTitleMiddleware implements MiddlewareInterface
         }
 
         $configuration = GeneralHelper::getIndicatorConfiguration()[PageTitle::class];
-        $prefix = GeneralHelper::replaceContextPlaceholder((string) ($configuration['prefix'] ?? ''));
-        $suffix = GeneralHelper::replaceContextPlaceholder((string) ($configuration['suffix'] ?? ''));
+        $prefix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['prefix'] ?? '')), ENT_QUOTES);
+        $suffix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['suffix'] ?? '')), ENT_QUOTES);
 
         if ('' === $prefix && '' === $suffix) {
             return $response;
