@@ -196,6 +196,19 @@ class AbstractImageHandlerTest extends FunctionalTestCase
         self::assertNotSame($firstResult, $secondResult, 'the raw "_meta" entry must be part of the hashed filename even though it is not a ModifierInterface');
     }
 
+    public function testProcessReturnsDifferentPathWhenSourceFileChanges(): void
+    {
+        $firstResult = (new FaviconHandler())->process($this->testImagePath);
+
+        ImageFixtures::createPng(16, 16, [0, 0, 255], $this->testImagePath);
+        touch($this->testImagePath, time() + 10);
+        clearstatcache(true, $this->testImagePath);
+
+        $secondResult = (new FaviconHandler())->process($this->testImagePath);
+
+        self::assertNotSame($firstResult, $secondResult);
+    }
+
     public function testProcessReturnsCachedPathOnSecondCall(): void
     {
         $handler = new FaviconHandler();
