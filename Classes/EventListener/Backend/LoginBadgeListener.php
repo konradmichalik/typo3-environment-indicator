@@ -26,6 +26,10 @@ use function preg_match;
 use function sprintf;
 use function trim;
 
+use const JSON_HEX_AMP;
+use const JSON_HEX_APOS;
+use const JSON_HEX_QUOT;
+use const JSON_HEX_TAG;
 use const JSON_THROW_ON_ERROR;
 
 /**
@@ -104,9 +108,9 @@ final readonly class LoginBadgeListener
             .'var c=document.querySelector(".card-login");'
             .'if(c){%s}else{(document.body||document.documentElement).appendChild(b);}'
             .'})();',
-            json_encode($text, JSON_THROW_ON_ERROR),
+            json_encode($text, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
             json_encode('' !== $description, JSON_THROW_ON_ERROR),
-            json_encode($description, JSON_THROW_ON_ERROR),
+            json_encode($description, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
             'top' === $position ? 'c.insertBefore(b,c.firstChild);' : 'c.appendChild(b);',
         );
     }
