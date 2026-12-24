@@ -69,6 +69,7 @@ abstract class AbstractImageHandler implements LoggerAwareInterface
         $parts = [
             $originalPath,
             Environment::getContext()->__toString(),
+            ImageDriverUtility::getImageDriverConfiguration(),
         ];
         foreach ($this->imageModifiers as $key => $configuration) {
             if ($configuration instanceof ModifierInterface) {
@@ -184,11 +185,24 @@ abstract class AbstractImageHandler implements LoggerAwareInterface
             return $newImagePath;
         }
 
-        if (!$this->processAndSaveImage($path, $newImageFilename)) {
+        // A failure is persistent for the same source and configuration, so it is
+        // remembered instead of being decoded, retried and logged on every request.
+        $failureMarkerPath = $absoluteNewImagePath.'.failed';
+        if (file_exists($failureMarkerPath)) {
             return $path;
         }
 
-        return $newImagePath;
+        try {
+            if ($this->processAndSaveImage($path, $newImageFilename)) {
+                return $newImagePath;
+            }
+        } catch (Throwable $exception) {
+            $this->logger?->warning(sprintf('Image processing failed for "%s", using the original image', $path), ['exception' => $exception]);
+        }
+
+        GeneralUtility::writeFile($failureMarkerPath, '');
+
+        return $path;
     }
 
     /**

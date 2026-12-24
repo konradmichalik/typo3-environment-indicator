@@ -138,6 +138,30 @@ class AbstractImageHandlerTest extends FunctionalTestCase
         self::assertSame($corruptPath, $handler->process($corruptPath));
     }
 
+    public function testProcessLogsPersistentFailureOnlyOnce(): void
+    {
+        $corruptPath = Environment::getPublicPath().'/typo3temp/assets/test-handler/test_corrupt_once.png';
+        file_put_contents($corruptPath, 'this is not a png');
+
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects(self::once())->method('warning');
+
+        foreach ([1, 2] as $request) {
+            $handler = new FaviconHandler();
+            $handler->setLogger($logger);
+            self::assertSame($corruptPath, $handler->process($corruptPath));
+        }
+    }
+
+    public function testProcessRetriesAfterImageDriverConfigurationChanged(): void
+    {
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][Configuration::EXT_KEY]['general']['imageDriver'] = 'vips';
+        self::assertSame($this->testImagePath, (new FaviconHandler())->process($this->testImagePath));
+
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][Configuration::EXT_KEY]['general']['imageDriver'] = 'gd';
+        self::assertNotSame($this->testImagePath, (new FaviconHandler())->process($this->testImagePath));
+    }
+
     public function testProcessWorksWithoutLogger(): void
     {
         $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][Configuration::EXT_KEY]['general']['imageDriver'] = 'vips';
