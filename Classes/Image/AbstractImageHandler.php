@@ -66,8 +66,10 @@ abstract class AbstractImageHandler implements LoggerAwareInterface
 
     final protected function generateFilename(string $originalPath): string
     {
+        $absolutePath = PathUtility::isAbsolutePath($originalPath) ? $originalPath : GeneralUtility::getFileAbsFileName($originalPath);
         $parts = [
             $originalPath,
+            (string) filemtime($absolutePath),
             Environment::getContext()->__toString(),
         ];
         foreach ($this->imageModifiers as $key => $configuration) {
