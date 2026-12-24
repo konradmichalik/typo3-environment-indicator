@@ -93,7 +93,7 @@ final class LoginBadgeListenerTest extends TestCase
     }
 
     #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => [
-        'current' => [Login::class => ['text' => '</script>&\'"', 'description' => '</script>&\'"']],
+        'current' => [Login::class => ['text' => 'T<>&\'"', 'description' => 'D<>&\'"']],
         'resolved' => true,
     ]]])]
     public function testBadgeTextAndDescriptionAreHexEncoded(): void
@@ -106,8 +106,8 @@ final class LoginBadgeListenerTest extends TestCase
             ->with(
                 Configuration::EXT_KEY.'_login',
                 self::logicalAnd(
-                    self::stringContains('"\u003C\/script\u003E\u0026\u0027\u0022"'),
-                    self::logicalNot(self::stringContains('</script>')),
+                    self::stringContains('b.textContent="T\u003C\u003E\u0026\u0027\u0022"'),
+                    self::stringContains('s.textContent="D\u003C\u003E\u0026\u0027\u0022"'),
                 ),
                 true,
                 false,
