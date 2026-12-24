@@ -29,6 +29,7 @@ use function preg_match_all;
 use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
+use function stripos;
 use function strlen;
 use function strtolower;
 use function substr;
@@ -74,15 +75,22 @@ class FrontendPageTitleMiddleware implements MiddlewareInterface
         }
 
         $body = (string) $response->getBody();
-        $actualTitle = $this->resolveActualTitleText($body);
+        // Parsing only the head keeps the cost independent of the page size
+        // and ignores <title> elements of inline SVGs in the body.
+        $headEnd = stripos($body, '</head>');
+        $head = false === $headEnd ? $body : substr($body, 0, $headEnd);
+
+        $actualTitle = $this->resolveActualTitleText($head);
         if (null === $actualTitle) {
             return $response;
         }
 
-        $modified = self::decorateMatchingTitleOccurrence($body, $actualTitle, $prefix, $suffix);
-        if (null === $modified || $modified === $body) {
+        $decoratedHead = self::decorateMatchingTitleOccurrence($head, $actualTitle, $prefix, $suffix);
+        if (null === $decoratedHead || $decoratedHead === $head) {
             return $response;
         }
+
+        $modified = $decoratedHead.substr($body, strlen($head));
 
         $response = $response->withBody($this->streamFactory->createStream($modified));
 
