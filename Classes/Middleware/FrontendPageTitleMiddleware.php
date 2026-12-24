@@ -66,8 +66,8 @@ class FrontendPageTitleMiddleware implements MiddlewareInterface
         }
 
         $configuration = GeneralHelper::getIndicatorConfiguration()[PageTitle::class];
-        $prefix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['prefix'] ?? '')));
-        $suffix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['suffix'] ?? '')));
+        $prefix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['prefix'] ?? '')), ENT_QUOTES);
+        $suffix = htmlspecialchars(GeneralHelper::replaceContextPlaceholder((string) ($configuration['suffix'] ?? '')), ENT_QUOTES);
 
         if ('' === $prefix && '' === $suffix) {
             return $response;
