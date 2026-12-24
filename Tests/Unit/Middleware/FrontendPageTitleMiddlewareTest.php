@@ -161,6 +161,38 @@ final class FrontendPageTitleMiddlewareTest extends TestCase
     #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
         PageTitle::class => ['prefix' => '[STG] '],
     ]]]])]
+    public function testSvgTitleInBodyIsUntouchedWhenHeadHasNoTitle(): void
+    {
+        $html = '<html><head><meta charset="utf-8"></head><body><svg><title>Icon</title></svg></body></html>';
+
+        $response = $this->process(new HtmlResponse($html));
+
+        self::assertSame($html, (string) $response->getBody());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
+        PageTitle::class => ['prefix' => '[STG] '],
+    ]]]])]
+    public function testTitleIsPrefixedWhenDocumentHasNoClosingHeadTag(): void
+    {
+        $response = $this->process(new HtmlResponse('<title>Home</title><p>Text</p>'));
+
+        self::assertSame('<title>[STG] Home</title><p>Text</p>', (string) $response->getBody());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
+        PageTitle::class => ['prefix' => '[STG] '],
+    ]]]])]
+    public function testBodyAfterHeadIsKeptByteIdentical(): void
+    {
+        $response = $this->process(new HtmlResponse('<html><HEAD><title>Home</title></HEAD><body><svg><title>Icon</title></svg></body></html>'));
+
+        self::assertSame('<html><HEAD><title>[STG] Home</title></HEAD><body><svg><title>Icon</title></svg></body></html>', (string) $response->getBody());
+    }
+
+    #[WithTypo3ConfVars(['EXTCONF' => [Configuration::EXT_KEY => ['current' => [
+        PageTitle::class => ['prefix' => '[STG] '],
+    ]]]])]
     public function testContentLengthHeaderIsUpdatedToMatchDecoratedBodyLength(): void
     {
         $original = (new HtmlResponse('<html><head><title>Home</title></head></html>'))
